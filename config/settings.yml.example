@@ -1,0 +1,31 @@
+use_default_settings: true
+server:
+  secret_key: "YOUR_SEARXNG_SECRET_KEY"
+  bind_address: "0.0.0.0"
+  port: 8080
+  limiter: true
+  public_instance: true
+
+search:
+  default_lang: "id-ID"
+
+engines:
+  - name: ahmia
+    disabled: true
+  - name: torch
+    disabled: true
+  - name: radio browser
+    disabled: true
+
+outgoing:
+  request_timeout: 1.5
+  max_request_timeout: 4.0
+  pool_connections: 100
+  pool_maxsize: 10
+
+botdetection:
+  trusted_proxies:
+    - '127.0.0.1/32'
+    - '172.16.0.0/12'
+    - '192.168.0.0/16'
+    - '10.0.0.0/8'

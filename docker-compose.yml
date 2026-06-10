@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    restart: unless-stopped
+    # ports:
+    #   - "8098:8080"
+    volumes:
+      - ./config:/etc/searxng:rw
+    environment:
+      - SEARXNG_BASE_URL=https://search.mectov.my.id/
+      - SEARXNG_VALKEY_URL=valkey://searxng-redis:6379/0
+    networks:
+      - proxy-network
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:alpine
+    container_name: searxng-redis
+    restart: unless-stopped
+    command: redis-server --save "" --appendonly no
+    networks:
+      - proxy-network
+
+  frpc:
+    image: fatedier/frpc:v0.58.1
+    container_name: searxng-frpc
+    restart: unless-stopped
+    volumes:
+      - ./frpc.toml:/etc/frp/frpc.toml:ro
+    command: -c /etc/frp/frpc.toml
+    networks:
+      - proxy-network
+    depends_on:
+      - searxng
+
+  watchtower:
+    image: containrrr/watchtower
+    container_name: searxng-watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 86400 --cleanup searxng
+
+
+
+
+networks:
+  proxy-network:
+    external: true

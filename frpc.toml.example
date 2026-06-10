@@ -1,0 +1,11 @@
+serverAddr = "34.101.167.134"
+serverPort = 7000
+auth.method = "token"
+auth.token = "YOUR_FRP_SECRET_TOKEN"
+
+[[proxies]]
+name = "searxng-http"
+type = "http"
+localIP = "searxng"
+localPort = 8080
+customDomains = ["search.mectov.my.id"]

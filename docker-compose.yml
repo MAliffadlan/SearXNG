@@ -1,12 +1,10 @@
-version: '3.8'
-
 services:
   searxng:
     image: searxng/searxng:latest
     container_name: searxng
     restart: unless-stopped
-    # ports:
-    #   - "8098:8080"
+    ports:
+      - "8098:8080"
     volumes:
       - ./config:/etc/searxng:rw
     environment:
